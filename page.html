@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Professional Gradient Background</title>
+<style>
+  body {
+    background: linear-gradient(160deg, #627960, #a5d6a7, #c8e6c9);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 3rem;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+
+
+<body>
+  <h1>Student Finance Manager</h1>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Finance Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+        body { font-family: Arial, sans-serif; background: #f9f9f9; }
+        .container { max-width: 900px; margin: 32px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px #eee; }
+        h1 { color: #234; }
+        .dashboard { display: flex; gap: 24px; flex-wrap: wrap; }
+        .dashboard > div { flex: 1 1 220px; background: #f0f7ff; padding: 18px; border-radius: 6px; min-height: 180px;}
+        label { display: block; margin: 8px 0 2px; }
+        input, select { width: 100%; padding: 7px; margin-bottom: 12px; }
+        button { padding: 8px 18px; border: none; background: #234; color: #fff; border-radius: 4px; cursor: pointer;}
+        .alerts { color: #b31c1c; font-weight: bold;}
+        .goal-progress { font-size: 0.95em; margin-top: 6px;}
+        table { width: 100%; border-collapse: collapse; margin-top: 20px;}
+        th, td { padding: 8px 6px; border: 1px solid #ddd; }
+        th { background: #e3e8ff;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Finance Manager</h1>
+        <form id="expense-form">
+            <label>Date</label>
+            <input type="date" id="date" required>
+            <label>Amount</label>
+            <input type="number" id="amount" required min="1">
+            <label>Description</label>
+            <input type="text" id="description" required>
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Books">Books</option>
+                <option value="Rent">Rent</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit">Add Expense</button>
+        </form>
+
+        <div class="dashboard">
+            <div>
+                <h3>Total Spending (<span id="period-label">This Month</span>)</h3>
+                <div id="total-spending">₹0</div>
+            </div>
+            <div>
+                <h3>Budget Alert</h3>
+                <div class="alerts" id="budget-alert">No alerts</div>
+            </div>
+            <div>
+                <h3>Goal Tracking</h3>
+                <div>Goal: <span id="goal-desc">Buy a new laptop</span></div>
+                <div>Target: ₹<span id="goal-target">30000</span></div>
+                <div>Saved: ₹<span id="goal-saved">0</span></div>
+                <div class="goal-progress" id="goal-progress">0% complete</div>
+            </div>
+        </div>
+        
+        <h2>Recent Expenses</h2>
+        <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody id="expenses-body"></tbody>
+            </table>
+        </div>
+
+        <h2>Predictive Analytics</h2>
+        <div id="spending-forecast">
+            <em>Predictive chart/dashboard goes here.</em>
+        </div>
+    </div>
+    <script>
+        const expenses = [];
+        const monthlyBudget = 15000;
+        const goal = {desc: "Buy a new laptop", target: 30000, saved: 0};
+
+        document.getElementById('goal-desc').innerText = goal.desc;
+        document.getElementById('goal-target').innerText = goal.target;
+
+        function updateExpensesTable() {
+            const tbody = document.getElementById('expenses-body');
+            tbody.innerHTML = "";
+            expenses.slice(-10).reverse().forEach(exp => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${exp.date}</td>
+                                <td>₹${exp.amount}</td>
+                                <td>${exp.description}</td>
+                                <td>${exp.category}</td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateDashboard() {
+            let total = 0;
+            const currentMonth = new Date().getMonth();
+            expenses.forEach(exp => {
+                if (new Date(exp.date).getMonth() === currentMonth) {
+                    total += Number(exp.amount);
+                }
+            });
+            document.getElementById('total-spending').innerText = "₹" + total;
+
+            // Budget Alert
+            if (total > monthlyBudget) {
+                document.getElementById('budget-alert').innerText = "Budget Exceeded!";
+            } else if (monthlyBudget - total < 1000) {
+                document.getElementById('budget-alert').innerText = "Almost at limit!";
+            } else {
+                document.getElementById('budget-alert').innerText = "No alerts";
+            }
+
+            // Goal Tracking
+            goal.saved = expenses.filter(e => e.category === "Other" || e.category === "Books").reduce((a, b) => a + Number(b.amount), 0); // Example logic
+            let progress = Math.min(100, Math.round((goal.saved / goal.target) * 100));
+            document.getElementById('goal-saved').innerText = goal.saved;
+            document.getElementById('goal-progress').innerText = progress + "% complete";
+        }
+
+        // TODO: Integrate ML models for predictive analysis visualization
+        function updatePrediction() {
+            document.getElementById('spending-forecast').innerText = 
+                "Spending forecast coming soon! (requires backend/ML integration)";
+        }
+
+        document.getElementById('expense-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            const date = document.getElementById('date').value;
+            const amount = document.getElementById('amount').value;
+            const description = document.getElementById('description').value;
+            let category = document.getElementById('category').value;
+
+            // -- AUTOMATED CATEGORIZATION LOGIC --
+            // In practice, replace below with AI-based or NLP-based auto-categorizer
+            if (!category) {
+                // Dummy categorization based on keywords
+                if (description.toLowerCase().includes("uber") || description.toLowerCase().includes("bus")) {
+                    category = "Transport";
+                } else if (description.toLowerCase().includes("pizza") || description.toLowerCase().includes("food")) {
+                    category = "Food";
+                } else {
+                    category = "Other";
+                }
+            }
+
+            expenses.push({date, amount, description, category});
+            updateExpensesTable();
+            updateDashboard();
+            updatePrediction();
+
+            this.reset();
+        });
+
+        // Initialize
+        updateExpensesTable();
+        updateDashboard();
+        updatePrediction();
+    </script>
+</body>
+</html>
